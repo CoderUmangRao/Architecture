@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en" class="studio-no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Studio Isolate — Intro</title>
+  <link rel="shortcut icon" href="assets/logo/fav-icon.jpeg" type="image/x-icon">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* === MODEKA FONT === */
+    @font-face{
+      font-family:'Modeka';
+      src:url('assets/webfontkit-20170330-105413/modeka-webfont.woff2') format('woff2'),
+          url('assets/webfontkit-20170330-105413/modeka-webfont.woff')  format('woff'),
+          url('assets/ModekaFF/ModekaFF/Modeka.otf')                   format('opentype');
+      font-weight:400; font-style:normal; font-display:swap;
+    }
+
+    :root{
+      --bg:#ffffff; --fg:#000000; --muted:#7a7a7a; --line:#ececec;
+      --accent:#d40000;                     /* red for hamburger */
+      --header-h:72px; --header-h-sm:60px;
+
+      /* Intro timings */
+      --intro-duration:2600ms;              /* total before fade-out begins */
+      --bar-w:10px; --bar-gap:6px; --baseline-gap:22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:var(--bg); color:var(--fg);
+      font-family:'Modeka', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    }
+
+    /* ===== INTRO OVERLAY (logo animation) ===== */
+  /* Base Intro Styles */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  animation: introFadeOut 700ms ease forwards;
+  animation-delay: calc(var(--intro-duration) + 200ms);
+}
+
+@keyframes introFadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--baseline-gap);
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--bar-gap);
+  justify-content: center;
+  flex-wrap: wrap; /* Ensure bars wrap on smaller screens */
+}
+
+.bar {
+  width: var(--bar-w);
+  background: #111;
+  height: 0;
+  opacity: 0;
+  border-radius: 2px;
+  animation: grow 800ms ease forwards;
+  animation-delay: var(--delay);
+}
+
+.bar.red {
+  background: var(--accent);
+}
+
+.underlines {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+
+.line {
+  height: 8px;
+  width: 120px;
+  background: #111;
+  border-radius: 3px;
+  opacity: 0;
+  transform: scaleX(.8);
+  animation: lineIn 600ms ease forwards;
+  animation-delay: 1400ms;
+}
+
+@keyframes lineIn {
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.subtitle {
+  font-size: 20px;
+  letter-spacing: 10px;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateY(6px);
+  animation: subIn 600ms ease forwards;
+  animation-delay: 1200ms;
+}
+
+@keyframes subIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes grow {
+  0% {
+    height: 0;
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  85% {
+    height: calc(var(--h) * 1.08);
+  }
+  100% {
+    height: var(--h);
+    opacity: 1;
+  }
+}
+
+/* Mobile responsiveness (smaller screens) */
+@media (max-width: 768px) {
+  .logo {
+    gap: 15px; /* Adjust space between elements */
+    transform: scale(0.7); /* Scale down everything for small screens */
+  }
+
+  .bars {
+    gap: 8px; /* Reduce gap between bars on mobile */
+    justify-content: center;
+  }
+
+  .bar {
+    width: 8px; /* Reduce bar width for mobile */
+    height: calc(var(--h) * 0.8); /* Adjust height of bars */
+  }
+
+  .subtitle {
+    font-size: 16px; /* Smaller font size for mobile */
+    letter-spacing: 6px; /* Reduced letter spacing */
+  }
+
+  .underlines {
+    gap: 18px; /* Reduced gap between underline lines */
+  }
+
+  .line {
+    width: 80px; /* Smaller line width */
+  }
+}
+
+/* Large screens (Desktop or larger) */
+@media (min-width: 1200px) {
+  .bars {
+    gap: 20px; /* Increase gap between bars for larger screens */
+  }
+
+  .bar {
+    width: 25px; /* Larger bars for bigger screens */
+  }
+
+  .subtitle {
+    font-size: 24px; /* Larger subtitle font */
+  }
+}
+
+
+    /* ===== HEADER ===== */
+    .header{
+      position:sticky; top:0; z-index:1000; background:var(--bg);
+      border-bottom:1px solid var(--line);
+      backdrop-filter:saturate(130%) blur(6px);
+    }
+    .header__inner{
+      height:var(--header-h);
+      max-width:1200px; margin:0 auto; padding:0 clamp(12px,3vw,18px);
+      display:grid; grid-template-columns:140px 1fr 180px; align-items:center;
+      transition:height .25s ease;
+    }
+    .header.is-scrolled .header__inner{ height:var(--header-h-sm); }
+
+    /* LEFT: single brand toggles TEXT ↔ hamburger */
+    .brand{ display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--fg); }
+    .brand__text{ font-size:18px; letter-spacing:.22em; text-transform:uppercase; line-height:1; }
+    .brand__burger{ display:none; width:36px; height:36px; border:0; background:transparent; padding:0; cursor:pointer; }
+    .brand__burger span{ display:block; width:22px; height:2px; background:var(--accent); margin:4px 0; transition:opacity .2s ease; }
+    .brand__burger:hover span{ opacity:.85; }
+    .brand.show-burger .brand__text{ display:none; }
+    .brand.show-burger .brand__burger{ display:flex; align-items:center; justify-content:center; }
+
+    /* CENTER NAV (stronger type) */
+/* Base Styles for the Navbar */
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: min(7vw, 90px);
+}
+
+.nav__link {
+  text-decoration: none;
+  color: var(--fg);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 14px;
+  font-weight: 600;
+  position: relative;
+  padding: 8px 0;
+  transition: color 0.3s, border-bottom 0.3s ease;
+}
+
+.nav__link:hover,
+.nav__link.is-active {
+  color: var(--accent);  /* Red for active */
+  border-bottom: 2px solid var(--accent);  /* Underline on hover/active */
+}
+
+/* Sub Navigation (Dropdown) */
+.nav__item {
+  position: relative;
+}
+
+.subnav {
+  display: none;  /* Hidden by default */
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #fff;
+  min-width: 200px;
+  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.1);
+  padding: 10px 0;
+  z-index: 1000;
+}
+
+.subnav a {
+  display: block;
+  padding: 10px 20px;
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  text-transform: none;
+}
+
+.subnav a:hover {
+  background-color: #f1f1f1;
+}
+
+/* Show subnav when hovering over the parent link */
+.nav__item:hover .subnav {
+  display: block;
+}
+
+/* Mobile Version: Stack Subnav links vertically when screen size is small */
+@media (max-width: 980px) {
+  .subnav {
+    position: static;  /* Allow subnav to be stacked below the main nav item */
+    box-shadow: none;
+    min-width: 100%;
+  }
+}
+
+    /* RIGHT: search + label */
+    .right{ display:flex; justify-content:flex-end; align-items:center; gap:10px; }
+    .iconbtn{ background:transparent; border:0; cursor:pointer; width:32px; height:32px; display:grid; place-items:center; border-radius:8px; }
+    .iconbtn:hover{ background:var(--line); }
+    .label{ text-decoration:none; text-transform:uppercase; letter-spacing:.12em; font-size:12px; color:var(--muted); white-space:nowrap; }
+    .label:hover{ color:var(--fg); }
+
+    /* Drawer (mobile nav) */
+    .drawer{ position:fixed; inset:0; background:var(--bg); display:none; flex-direction:column; padding:70px 20px 24px; gap:24px; z-index:1200; }
+    .drawer.is-open{ display:flex; }
+    .drawer__close{ position:absolute; top:16px; right:16px; width:38px; height:38px; border:0; background:transparent; cursor:pointer; }
+    .drawer__close::before, .drawer__close::after{ content:""; position:absolute; left:9px; right:9px; top:18px; height:2px; background:var(--fg); }
+    .drawer__close::before{ transform:rotate(45deg); } .drawer__close::after{ transform:rotate(-45deg); }
+    .drawer__nav{ display:grid; gap:14px; }
+    .drawer__link{ text-decoration:none; color:var(--fg); font-size:28px; letter-spacing:.02em; }
+
+    /* Responsive */
+    @media (max-width:980px){
+      .nav{ display:none; }
+      .header__inner{ grid-template-columns:120px 1fr 120px; }
+      .label{ display:none; }              /* tighten right side on mobile */
+    }
+    @media (max-width:560px){
+      .header__inner{ grid-template-columns:100px 1fr 60px; }
+      .brand__text{ font-size:16px; letter-spacing:.18em; }
+    }
+
+    /* Demo content */
+    .hero{ height:64vh; display:grid; place-items:center; border-bottom:1px solid var(--line); }
+    .section{ max-width:900px; margin:40px auto; padding:0 18px; color:var(--muted); line-height:1.7; }
+
+    /* HAMBURGER: make sure lines stack vertically */
+.brand__burger{
+  display:none;             /* default hidden (text shows) */
+  width:36px; height:36px;
+  border:0; background:transparent; padding:0; cursor:pointer;
+
+  /* IMPORTANT: stack lines */
+  display:none;             /* stays none until .show-burger */
+  flex-direction:column;    /* <-- this makes 3 lines vertical */
+  justify-content:center;
+  align-items:center;
+}
+
+.brand__burger span{
+  width:22px; height:2px;
+  background:#d40000;       /* your red */
+  display:block;
+  margin:3px 0;             /* vertical gap between lines */
+  transition:opacity .2s ease;
+}
+
+.brand__burger:hover span{ opacity:.85; }
+
+/* when brand toggles to burger */
+.brand.show-burger .brand__text{ display:none; }
+.brand.show-burger .brand__burger{ display:flex; }  /* becomes flex-column */
+
+  </style>
+</head>
+<body>
+  <!-- ===== INTRO OVERLAY (animated logo) ===== -->
+  <div class="intro" id="intro">
+    <div class="logo" aria-label="Studio Isolate">
+      <div class="bars">
+        <div class="bar red" style="--h:48px; animation:grow 800ms ease forwards 120ms"></div>
+        <div class="bar red" style="--h:38px; animation:grow 800ms ease forwards 170ms"></div>
+        <div class="bar red" style="--h:30px; animation:grow 800ms ease forwards 220ms"></div>
+
+        <div class="bar" style="--h:72px; animation:grow 800ms ease forwards 260ms"></div>
+        <div class="bar" style="--h:64px; animation:grow 800ms ease forwards 300ms"></div>
+        <div class="bar" style="--h:26px; animation:grow 800ms ease forwards 340ms"></div>
+        <div class="bar" style="--h:78px; animation:grow 800ms ease forwards 380ms"></div>
+        <div class="bar" style="--h:44px; animation:grow 800ms ease forwards 420ms"></div>
+        <div class="bar" style="--h:52px; animation:grow 800ms ease forwards 460ms"></div>
+        <div class="bar" style="--h:86px; animation:grow 800ms ease forwards 500ms"></div>
+        <div class="bar" style="--h:90px; animation:grow 800ms ease forwards 540ms"></div>
+        <div class="bar" style="--h:22px; animation:grow 800ms ease forwards 580ms"></div>
+        <div class="bar" style="--h:68px; animation:grow 800ms ease forwards 620ms"></div>
+        <div class="bar" style="--h:40px; animation:grow 800ms ease forwards 660ms"></div>
+        <div class="bar" style="--h:74px; animation:grow 800ms ease forwards 700ms"></div>
+        <div class="bar" style="--h:34px; animation:grow 800ms ease forwards 740ms"></div>
+        <div class="bar" style="--h:82px; animation:grow 800ms ease forwards 780ms"></div>
+        <div class="bar" style="--h:84px; animation:grow 800ms ease forwards 820ms"></div>
+        <div class="bar" style="--h:76px; animation:grow 800ms ease forwards 860ms"></div>
+        <div class="bar" style="--h:66px; animation:grow 800ms ease forwards 900ms"></div>
+      </div>
+
+      <div class="underlines">
+        <div class="line"></div>
+        <div class="subtitle">STUDIO&nbsp;ISOLATE</div>
+        <div class="line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <!-- LEFT: the ONLY hamburger (auto toggles with STD ISO) -->
+      <a href="#" class="brand" id="brand" aria-label="Homepage">
+        <span class="brand__text">STD&nbsp;ISO</span>
+        <button class="brand__burger" id="brandBurger" aria-hidden="true" tabindex="-1">
+          <span></span><span></span><span></span>
+        </button>
+      </a>
+
+      <!-- CENTER nav -->
+      <nav class="nav" aria-label="Primary">
+  <div class="nav__item">
+    <a class="nav__link is-active" href="#">Landscape</a>
+    <div class="subnav">
+      <a href="#">Urban Planning</a>
+      <a href="#">Public Spaces</a>
+      <a href="#">Residential Projects</a>
+    </div>
+  </div>
+  <div class="nav__item">
+    <a class="nav__link" href="#">Engineering</a>
+    <div class="subnav">
+      <a href="#">Structural Design</a>
+      <a href="#">Electrical Systems</a>
+      <a href="#">HVAC</a>
+    </div>
+  </div>
+  <div class="nav__item">
+    <a class="nav__link" href="#">Architecture</a>
+    <div class="subnav">
+      <a href="#">Interior Design</a>
+      <a href="#">Landscape Architecture</a>
+      <a href="#">Building Design</a>
+    </div>
+  </div>
+  <div class="nav__item">
+    <a class="nav__link" href="#">Planning</a>
+    <div class="subnav">
+      <a href="#">Master Planning</a>
+      <a href="#">Site Development</a>
+      <a href="#">Zoning</a>
+    </div>
+  </div>
+  <div class="nav__item">
+    <a class="nav__link" href="#">Products</a>
+    <div class="subnav">
+      <a href="#">Building Materials</a>
+      <a href="#">Furniture</a>
+      <a href="#">Landscaping Products</a>
+    </div>
+  </div>
+</nav>
+
+
+      <!-- RIGHT: search + MUSEUM -->
+      <div class="right">
+        <button class="iconbtn" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M20 20L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <a class="label" href="#">Museum</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Drawer (mobile) -->
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <button class="drawer__close" id="drawerClose" aria-label="Close menu"></button>
+    <nav class="drawer__nav" aria-label="Mobile">
+      <a class="drawer__link" href="#">Landscape</a>
+      <a class="drawer__link" href="#">Engineering</a>
+      <a class="drawer__link" href="#">Architecture</a>
+      <a class="drawer__link" href="#">Planning</a>
+      <a class="drawer__link" href="#">Products</a>
+      <a class="drawer__link" href="#">Museum</a>
+    </nav>
+  </aside>
+
+  <!-- demo content -->
+<section class="si-projects">
+  <!-- item -->
+  <article class="si-project" data-gallery="bloomberg">
+    <div class="si-meta">
+      <img class="si-badge" src="images/architectural-design.png" alt="" />
+      <h3 class="si-title">Bloomberg Student Center at<br>Johns Hopkins University</h3>
+      <p class="si-loc">Baltimore, United States</p>
+    </div>
+    <a class="si-media" href="#">
+      <img src="images/architectural-design.png" alt="Bloomberg Student Center exterior">
+    </a>
+  </article>
+
+  <!-- item -->
+  <article class="si-project" data-gallery="sail">
+    <div class="si-meta">
+      <img class="si-badge" src="images/architecture-good-career-in-India-1200x600.jpg" alt="" />
+      <h3 class="si-title">The Sail</h3>
+      <p class="si-loc">Rouen, France</p>
+    </div>
+    <a class="si-media" href="#">
+      <img src="images/architecture-good-career-in-India-1200x600.jpg" alt="The Sail over water">
+    </a>
+  </article>
+
+  <!-- item -->
+  <article class="si-project" data-gallery="claremont">
+    <div class="si-meta">
+      <img class="si-badge" src="images/360_F_231690594_1xpuGVGkzsPIvIVRyRkGLY5Ze11d3yev.jpg" alt="" />
+      <h3 class="si-title">Claremont McKenna College</h3>
+      <p class="si-loc">Claremont, United States</p>
+    </div>
+    <a class="si-media" href="#">
+      <img src="images/360_F_231690594_1xpuGVGkzsPIvIVRyRkGLY5Ze11d3yev.jpg" alt="Claremont campus evening">
+    </a>
+  </article>
+
+  <!-- item -->
+  <article class="si-project" data-gallery="harborfront">
+    <div class="si-meta">
+      <img class="si-badge" src="images/Designer-1.png" alt="" />
+      <h3 class="si-title">Harborfront Pavilion</h3>
+      <p class="si-loc">Copenhagen, Denmark</p>
+    </div>
+    <a class="si-media" href="#">
+      <img src="images/Designer-1.png" alt="Harborfront pavilion sunset">
+    </a>
+  </article>
+
+    <!-- item -->
+  <article class="si-project" data-gallery="harborfront">
+    <div class="si-meta">
+      <img class="si-badge" src="images/27ce9697446817.5ec540ae38a04.jpg" alt="" />
+      <h3 class="si-title">Harborfront Pavilion</h3>
+      <p class="si-loc">Copenhagen, Denmark</p>
+    </div>
+    <a class="si-media" href="#">
+      <img src="images/27ce9697446817.5ec540ae38a04.jpg" alt="Harborfront pavilion sunset">
+    </a>
+  </article>
+
+    <!-- item -->
+  <article class="si-project" data-gallery="harborfront">
+    <div class="si-meta">
+      <img class="si-badge" src="images/360_F_231690594_1xpuGVGkzsPIvIVRyRkGLY5Ze11d3yev.jpg" alt="" />
+      <h3 class="si-title">Harborfront Pavilion</h3>
+      <p class="si-loc">Copenhagen, Denmark</p>
+    </div>
+    <a class="si-media" href="#">
+      <img src="images/360_F_231690594_1xpuGVGkzsPIvIVRyRkGLY5Ze11d3yev.jpg" alt="Harborfront pavilion sunset">
+    </a>
+  </article>
+
+    <!-- item -->
+  <article class="si-project" data-gallery="harborfront">
+    <div class="si-meta">
+      <img class="si-badge" src="images/is-there-a-specific-style-of-architecture-for-these-curvy-v0-ka0sb7bseo4a1.webp" alt="" />
+      <h3 class="si-title">Harborfront Pavilion</h3>
+      <p class="si-loc">Copenhagen, Denmark</p>
+    </div>
+    <a class="si-media" href="#">
+      <img src="images/is-there-a-specific-style-of-architecture-for-these-curvy-v0-ka0sb7bseo4a1.webp" alt="Harborfront pavilion sunset">
+    </a>
+  </article>
+
+    <!-- item -->
+  <article class="si-project" data-gallery="harborfront">
+    <div class="si-meta">
+      <img class="si-badge" src="images/is-there-a-specific-style-of-architecture-for-these-curvy-v0-tphowkiseo4a1.jpg" alt="" />
+      <h3 class="si-title">Harborfront Pavilion</h3>
+      <p class="si-loc">Copenhagen, Denmark</p>
+    </div>
+    <a class="si-media" href="#">
+      <img src="images/is-there-a-specific-style-of-architecture-for-these-curvy-v0-tphowkiseo4a1.jpg" alt="Harborfront pavilion sunset">
+    </a>
+  </article>
+
+  <!--  Gallery Modal -->
+<div class="si-modal" id="galleryModal" aria-hidden="true">
+  <div class="si-modal__backdrop" data-close="1"></div>
+  <button class="si-modal__close" type="button" aria-label="Close" data-close="1"></button>
+
+  <div class="si-carousel" id="siCarousel">
+    <!-- Slides will be injected dynamically -->
+  </div>
+</div>
+
+
+
+  
+</section>
+
+<!-- ///////////////////////////////////// footer ///////////////////////////////////// -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__section">
+      <h3>CONTACT</h3>
+      <ul>
+        <li><a href="mailto:email@example.com">email@example.com</a></li>
+        <li><a href="tel:+123456789">+123456789</a></li>
+        <li><a href="#">www.example.com</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__section">
+      <h3>OFFICES</h3>
+      <ul>
+        <li>Copenhagen</li>
+        <li>London</li>
+        <li>New York</li>
+        <li>Shanghai</li>
+        <li>Los Angeles</li>
+      </ul>
+    </div>
+
+    <div class="footer__section">
+      <h3>SOCIAL</h3>
+      <ul>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Twitter</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__section">
+      <h3>LEGAL</h3>
+      <ul>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <a href="#">BACK TO TOP</a>
+  </div>
+</footer>
+
+
+
+  <script>
+    // remove no-js
+    document.documentElement.classList.remove('studio-no-js');
+
+    // header shrink on scroll
+    const header = document.getElementById('header');
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 4);
+    onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+    // brand toggle + drawer
+    const brand = document.getElementById('brand');
+    const drawer = document.getElementById('drawer');
+    const drawerClose = document.getElementById('drawerClose');
+
+    const openDrawer = () => { drawer.classList.add('is-open'); drawer.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; };
+    const closeDrawer = () => { drawer.classList.remove('is-open'); drawer.setAttribute('aria-hidden','true'); document.body.style.overflow=''; setBrandState(false); autoCycle = true; };
+
+    brand.addEventListener('click', (e) => {
+      e.preventDefault();
+      autoCycle = false;       // pause auto when interacting
+      setBrandState(true);     // show hamburger
+      openDrawer();
+    });
+    drawerClose.addEventListener('click', closeDrawer);
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
+
+    // auto cycle every ~2.5s (STD ISO ↔ hamburger)
+    let autoCycle = true, showBurger = false;
+    const setBrandState = (toBurger) => {
+      showBurger = toBurger;
+      brand.classList.toggle('show-burger', showBurger);
+    };
+    setInterval(() => { if (autoCycle) setBrandState(!showBurger); }, 2500);
+
+    // hide the intro overlay after its timeline
+    const intro = document.getElementById('intro');
+    const introDuration = parseInt(
+      getComputedStyle(document.documentElement).getPropertyValue('--intro-duration')
+    ) || 2600;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches){
+      if (intro) intro.style.display = 'none';
+    } else {
+      setTimeout(() => { setTimeout(()=>{ if(intro) intro.style.display='none'; }, 800); }, introDuration);
+    }
+  </script>
+
+
+
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Studio Isolate — Logo Intro → Page</title>
+  <style>
+    /* === MODEKA FONT (self-hosted) ===
+       Put the files at ./assets/fonts/Modeka.woff2 (preferred), .woff, .ttf
+       If you have different filenames, update the URLs below accordingly. */
+    /* === MODEKA FONT (self-hosted) === */
+@font-face{
+  font-family: 'Modeka';
+  src: url('assets/webfontkit-20170330-105413/modeka-webfont.woff2') format('woff2'),
+       url('assets/webfontkit-20170330-105413/modeka-webfont.woff')  format('woff'),
+       url('assets/ModekaFF/ModekaFF/Modeka.otf')                   format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+    :root{
+      --bg: #ffffff;
+      --ink: #111111;
+      --accent: #d40000; /* red */
+      --intro-duration: 2600ms; /* total time before page reveal starts */
+      --bar-w: 10px;
+      --bar-gap: 6px;
+      --baseline-gap: 22px;
+    }
+
+    html,body{height:100%}
+    body{margin:0; background:var(--bg); font-family:'Modeka', sans-serif;}
+
+    /* ========== INTRO OVERLAY ========== */
+    .intro{
+      position:fixed; inset:0; z-index:9999; background:var(--bg);
+      display:grid; place-items:center;
+      overflow:hidden;
+      animation: introFadeOut 700ms ease forwards;
+      animation-delay: calc(var(--intro-duration) + 200ms);
+    }
+
+    @keyframes introFadeOut{ to{ opacity:0; visibility:hidden; } }
+
+    .logo{ display:flex; flex-direction:column; align-items:center; gap:var(--baseline-gap); }
+
+    /* Bars row */
+    .bars{ display:flex; align-items:flex-end; gap:var(--bar-gap); }
+    .bar{ width:var(--bar-w); background:var(--ink); height:0; opacity:0; border-radius:2px; }
+
+    /* underline rows */
+    .underlines{ width:100%; display:flex; justify-content:space-between; align-items:center; gap:40px; }
+    .line{ height:8px; width:120px; background:var(--ink); border-radius:3px; opacity:0; transform:scaleX(.8); animation: lineIn 600ms ease forwards; animation-delay: 1400ms; }
+    @keyframes lineIn{ to{ opacity:1; transform:scaleX(1); } }
+
+    .subtitle{ font-family:'Modeka', sans-serif; font-size:20px; letter-spacing:10px; text-transform:uppercase; color:var(--accent); opacity:0; transform:translateY(6px); animation: subIn 600ms ease forwards; animation-delay: 1200ms; }
+    @keyframes subIn{ to{ opacity:1; transform:translateY(0); } }
+
+    /* Bar animation: grow up with gentle overshoot, left→right stagger */
+    @keyframes grow{
+      0%{ height:0; opacity:0; }
+      70%{ opacity:1; }
+      85%{ height: calc(var(--h) * 1.08); }
+      100%{ height: var(--h); opacity:1; }
+    }
+
+    /* Top-left three bars in red per reference */
+    .bar.red{ background:var(--accent); }
+
+    /* ========== PAGE CONTENT (hidden under overlay) ========== */
+    .page{ min-height:100%; opacity:1; }
+    .hero{ height:80vh; display:grid; place-items:center; color:#555; }
+    .hero h1{ font-weight:600; letter-spacing:.06em; }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .intro{ animation:none; }
+      .bar, .subtitle, .line{ animation:none !important; opacity:1; height:var(--h); }
+    }
+  </style>
+</head>
+<body>
+  <!-- INTRO OVERLAY -->
+  <div class="intro" id="intro">
+    <div class="logo" aria-label="Studio Isolate">
+      <div class="bars">
+        <!-- Approximate bar pattern: edit --h to match your exact logo heights -->
+        <div class="bar red" style="--h:48px; animation:grow 800ms ease forwards 120ms"></div>
+        <div class="bar red" style="--h:38px; animation:grow 800ms ease forwards 170ms"></div>
+        <div class="bar red" style="--h:30px; animation:grow 800ms ease forwards 220ms"></div>
+
+        <div class="bar" style="--h:72px; animation:grow 800ms ease forwards 260ms"></div>
+        <div class="bar" style="--h:64px; animation:grow 800ms ease forwards 300ms"></div>
+        <div class="bar" style="--h:26px; animation:grow 800ms ease forwards 340ms"></div>
+        <div class="bar" style="--h:78px; animation:grow 800ms ease forwards 380ms"></div>
+        <div class="bar" style="--h:44px; animation:grow 800ms ease forwards 420ms"></div>
+        <div class="bar" style="--h:52px; animation:grow 800ms ease forwards 460ms"></div>
+        <div class="bar" style="--h:86px; animation:grow 800ms ease forwards 500ms"></div>
+        <div class="bar" style="--h:90px; animation:grow 800ms ease forwards 540ms"></div>
+        <div class="bar" style="--h:22px; animation:grow 800ms ease forwards 580ms"></div>
+        <div class="bar" style="--h:68px; animation:grow 800ms ease forwards 620ms"></div>
+        <div class="bar" style="--h:40px; animation:grow 800ms ease forwards 660ms"></div>
+        <div class="bar" style="--h:74px; animation:grow 800ms ease forwards 700ms"></div>
+        <div class="bar" style="--h:34px; animation:grow 800ms ease forwards 740ms"></div>
+        <div class="bar" style="--h:82px; animation:grow 800ms ease forwards 780ms"></div>
+        <div class="bar" style="--h:84px; animation:grow 800ms ease forwards 820ms"></div>
+        <div class="bar" style="--h:76px; animation:grow 800ms ease forwards 860ms"></div>
+        <div class="bar" style="--h:66px; animation:grow 800ms ease forwards 900ms"></div>
+      </div>
+
+      <div class="underlines">
+        <div class="line"></div>
+        <div class="subtitle">STUDIO&nbsp;ISOLATE</div>
+        <div class="line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- YOUR PAGE CONTENT BELOW (revealed after intro) -->
+  <main class="page">
+    <section class="hero">
+      <h1>Welcome to the site — page revealed after logo intro</h1>
+    </section>
+  </main>
+
+  <script>
+    // Reveal page after the intro timeline completes
+    const introDuration = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--intro-duration')) || 2600;
+    const intro = document.getElementById('intro');
+
+    // Optional: skip animation if user prefers reduced motion
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches){
+      if (intro) intro.style.display = 'none';
+    } else {
+      setTimeout(() => {
+        // At this moment the overlay fade-out starts; remove it from flow a bit later
+        setTimeout(()=>{ if(intro) intro.style.display = 'none'; }, 800);
+      }, introDuration);
+    }
+
+    // If you want to redirect instead of just revealing, uncomment:
+    // setTimeout(()=>{ window.location.href = 'index.html'; }, introDuration + 900);
+  </script>
+</body>
+</html>
